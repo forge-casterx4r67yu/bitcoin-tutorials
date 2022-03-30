@@ -22,8 +22,8 @@ sudo certbot certonly -a standalone -m $EMAIL --agree-tos \
 --post-hook "service nginx start" || exit 1
 
 # copy in place on a remote machine if needed
-#sudo cat /etc/letsencrypt/live/$SUBDOMAIN/fullchain.pem 
-#sudo cat /etc/letsencrypt/live/$SUBDOMAIN/privkey.pem 
+#sudo cat /etc/letsencrypt/live/$SUBDOMAIN/fullchain.pem
+#sudo cat /etc/letsencrypt/live/$SUBDOMAIN/privkey.pem
 
 # add to /etc/nginx/sites-available/
 echo "\
@@ -48,9 +48,9 @@ server {
 
   # from https://github.com/rootzoll/raspiblitz/blob/v1.7/home.admin/assets/nginx/snippets/ssl-proxy-params.conf
   proxy_redirect off;
-  proxy_set_header Host $http_host;
-  proxy_set_header X-Real-IP $remote_addr;
-  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host \$http_host;
+  proxy_set_header X-Real-IP \$remote_addr;
+  proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
   proxy_set_header X-Forwarded-Proto https;
   }
 }" | sudo tee /etc/nginx/sites-available/$SUBDOMAIN
@@ -63,4 +63,4 @@ sudo ln -s /etc/nginx/sites-available/$SUBDOMAIN /etc/nginx/sites-enabled/
 
 sudo nginx -t || exit 1
 
-sudo systemctl reload nginx
+sudo systemctl restart nginx
