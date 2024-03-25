@@ -34,10 +34,9 @@ server {
   listen 443 ssl;
   server_name SUBDOMAIN;
   return 301  $REDIRECT;
-  ssl on;
 
-  ssl_certificate /etc/letsencrypt/live/tips.diynodes.com/fullchain.pem;
-  ssl_certificate_key /etc/letsencrypt/live/tips.diynodes.com/privkey.pem;
+  ssl_certificate /etc/letsencrypt/live/$SUBDOMAIN/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/$SUBDOMAIN/privkey.pem;
   ssl_session_timeout 1d;
   ssl_session_cache shared:SSL:50m;
   ssl_session_tickets off;
@@ -46,7 +45,7 @@ server {
   ssl_prefer_server_ciphers on;
   ssl_stapling on;
   ssl_stapling_verify on;
-  ssl_trusted_certificate /etc/letsencrypt/live/tips.diynodes.com/chain.pem;
+  ssl_trusted_certificate /etc/letsencrypt/live/$SUBDOMAIN/chain.pem;
 
   location / {
     proxy_set_header Host \$host;
